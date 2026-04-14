@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>心绎侦探社 · 灵魂缺失拼图玩偶测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #FFF0F5 0%, #FFE4EC 100%);
+            font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #5D3A40;
+            min-height: 100vh;
+            padding: 24px 20px 60px;
+        }
+
+        .app-container {
+            max-width: 680px;
+            margin: 0 auto;
+            background: rgba(255, 248, 250, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 56px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(230, 126, 143, 0.1);
+            overflow: hidden;
+            padding: 28px 24px 48px;
+            transition: all 0.3s ease;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .title {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: #E67E8F;
+            text-shadow: 0 2px 6px rgba(230,126,143,0.15);
+            font-family: 'Trebuchet MS', 'STXingkai', cursive;
+        }
+        .subtitle {
+            font-size: 1rem;
+            color: #D4A5B3;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: #FFFFFFE6;
+            border-radius: 40px;
+            padding: 28px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid #FFE0EB;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            background: #F2B5C4;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(242,181,196,0.3);
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn:active {
+            transform: scale(0.97);
+            background: #e9a3b4;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #F2B5C4;
+            color: #E67E8F;
+            box-shadow: none;
+        }
+        .btn-outline:active {
+            background: #FFF0F5;
+        }
+        .btn-buy {
+            background: linear-gradient(135deg, #F2B5C4, #E67E8F);
+            font-size: 1.2rem;
+            padding: 16px 20px;
+            box-shadow: 0 6px 14px rgba(230,126,143,0.4);
+            margin-bottom: 12px;
+        }
+        .btn-buy:hover {
+            transform: scale(1.01);
+            background: linear-gradient(135deg, #E67E8F, #D86A7C);
+        }
+
+        .progress-area {
+            margin-bottom: 28px;
+        }
+        .progress-text {
+            font-size: 0.85rem;
+            color: #E67E8F;
+            margin-bottom: 8px;
+        }
+        .progress-bar-bg {
+            background: #FFD9E6;
+            border-radius: 20px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: #F2B5C4;
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.2s;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 500;
+            line-height: 1.4;
+            color: #5D3A40;
+            margin-bottom: 28px;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .option-btn {
+            background: white;
+            border: 1.5px solid #FFD9E6;
+            border-radius: 60px;
+            padding: 16px 20px;
+            font-size: 1rem;
+            color: #8B6B73;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .option-btn:hover {
+            background: #FFF0F5;
+            border-color: #F2B5C4;
+            transform: scale(0.99);
+        }
+
+        .result-badge {
+            background: #FFE4EC;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #E67E8F;
+            margin-bottom: 20px;
+        }
+        .soul-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #D86A7C;
+            margin: 16px 0 8px;
+            text-align: center;
+        }
+        .mbti-sub {
+            background: #FFF0F5;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #B28B9B;
+            margin-bottom: 12px;
+        }
+        .animal-emoji {
+            font-size: 5.5rem;
+            display: block;
+            text-align: center;
+            margin: 20px 0 12px;
+        }
+        .animal-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #D86A7C;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .healing-section {
+            margin-top: 28px;
+            background: #FFF9FB;
+            border-radius: 32px;
+            padding: 20px;
+            border-left: 6px solid #F2B5C4;
+        }
+        .healing-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #E67E8F;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .healing-text {
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: #6B4E56;
+            margin-bottom: 18px;
+        }
+        .footer-signature {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: #D4A5B3;
+            border-top: 1px dashed #FFD9E6;
+            padding-top: 24px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+        .btn-group .btn {
+            flex: 1;
+        }
+        @media (max-width: 550px) {
+            .app-container {
+                padding: 20px 16px 36px;
+            }
+            .question-text {
+                font-size: 1.25rem;
+            }
+            .title {
+                font-size: 2rem;
+            }
+            .animal-name {
+                font-size: 1.5rem;
+            }
+            .soul-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="app">
+    <!-- 首页 -->
+    <div id="homePage" class="page active">
+        <div class="logo-area">
+            <div class="title">心绎侦探社</div>
+            <div class="subtitle">找到你灵魂缺失的那块拼图</div>
+        </div>
+        <div class="card">
+            <div style="font-size: 1.1rem; font-weight: 500; margin-bottom: 16px;">🐣 你是谁？</div>
+            <p style="line-height: 1.5; color: #8B6B73;">通过12道温暖的情景题，从原生家庭、友情、爱情中探索你的MBTI人格，并找到一只最懂你的动物玩偶。它不只是玩偶，是藏着你柔软内心的另一个自己。</p>
+        </div>
+        <button class="btn" id="startBtn">开始侦测 ✨</button>
+        <div class="footer-signature" style="margin-top: 48px; border: none;">✨ 已治愈 12,345 颗心</div>
+    </div>
+
+    <!-- 答题页 -->
+    <div id="quizPage" class="page">
+        <div class="progress-area">
+            <div class="progress-text" id="progressText">1 / 12</div>
+            <div class="progress-bar-bg"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <div class="card" style="padding-bottom: 32px;">
+            <div class="question-text" id="questionText"></div>
+            <div class="options-list" id="optionsContainer"></div>
+        </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="resultPage" class="page">
+        <div style="text-align: center;">
+            <div class="result-badge">🔍 心绎侦探社 · 结案报告</div>
+            <div class="soul-title">✨ 你的灵魂缺失拼图 ✨</div>
+            <div class="animal-emoji" id="resultEmoji"></div>
+            <div class="animal-name" id="resultAnimalName"></div>
+            <div class="mbti-sub" id="resultMBTIDisplay"></div>
+        </div>
+        <div id="healingContent"></div>
+        <!-- 购买按钮：动态设置href和target -->
+        <a href="#" id="buyNowLink" class="btn btn-buy" target="_blank" rel="noopener noreferrer" style="display: block; text-align: center;">🧸 前往带走我的灵魂玩偶</a>
+        <div class="btn-group">
+            <button class="btn btn-outline" id="restartBtn">重新测试</button>
+            <button class="btn btn-outline" id="shareBtn">📤 分享给朋友</button>
+        </div>
+        <div class="footer-signature" id="signatureText">心绎侦探社 · 治愈你内心的小孩</div>
+    </div>
+</div>
+
+<script>
+    // 题库 (12题)
+    const QUESTIONS = [
+        { text: "过年回家，你更愿意？", options: [{ text: "和亲戚们热热闹闹聚会", trait: "E" }, { text: "一个人待在房间看书/刷手机", trait: "I" }] },
+        { text: "朋友约你周末出去玩，但你刚加完班很累，你会？", options: [{ text: "还是去，和大家在一起能回血", trait: "E" }, { text: "婉拒，我需要独处来充电", trait: "I" }] },
+        { text: "在团队合作中，你通常是？", options: [{ text: "主动发言、带动气氛的人", trait: "E" }, { text: "安静倾听、深思熟虑后发言的人", trait: "I" }] },
+        { text: "回忆童年，你印象更深的是？", options: [{ text: "具体的画面、气味、细节", trait: "S" }, { text: "当时的感受和想象", trait: "N" }] },
+        { text: "当朋友跟你诉苦时，你更倾向？", options: [{ text: "帮她分析实际问题，给出步骤", trait: "S" }, { text: "和她一起感受情绪，畅想未来", trait: "N" }] },
+        { text: "你更喜欢哪种爱情开端？", options: [{ text: "日久生情，从日常相处中积累", trait: "S" }, { text: "一见钟情，凭直觉和火花", trait: "N" }] },
+        { text: "和伴侣吵架时，你更容易？", options: [{ text: "讲道理、对事不对人", trait: "T" }, { text: "在乎态度，希望对方先安抚情绪", trait: "F" }] },
+        { text: "好朋友做了让你不舒服的事，你会？", options: [{ text: "冷静指出问题，就事论事", trait: "T" }, { text: "先忍着，怕破坏关系", trait: "F" }] },
+        { text: "原生家庭中，你更希望父母？", options: [{ text: "公平公正，讲原则", trait: "T" }, { text: "温柔体贴，多理解我的感受", trait: "F" }] },
+        { text: "对于假期安排，你更倾向？", options: [{ text: "提前做好详细攻略", trait: "J" }, { text: "随性而行，到了再说", trait: "P" }] },
+        { text: "处理友情中的矛盾，你通常？", options: [{ text: "希望尽快解决，有个明确结果", trait: "J" }, { text: "冷处理，过段时间自然好了", trait: "P" }] },
+        { text: "你对未来的态度是？", options: [{ text: "喜欢制定计划，按部就班", trait: "J" }, { text: "喜欢灵活变化，拥抱不确定性", trait: "P" }] }
+    ];
+
+    // 15种动物详细数据（已将"小熊"替换为"小象"，并保留所有动物）
+    const ANIMALS = {
+        "小羊": { emoji:"🐑", name:"小羊", mbti:"ISFJ", personality:"你拥有ISFJ温柔守护者的人格特质。你细腻、忠诚，总是默默记住别人的喜好，在群体中悄悄照顾每个人的情绪。你像春日里的羊毛，柔软温暖，却常常忘记自己也需要被庇护。", pain:"你的内心痛点在于习惯性自我牺牲：害怕冲突，不敢拒绝，总把别人的需求放在第一位。你担心自己做得不够好，甚至因为过度付出而内耗。温柔面是你有着惊人的共情力，能从细枝末节里发现别人的难过，并悄悄递上一杯热茶。", healing:"亲爱的小羊，你不必总是那么懂事。你的柔软不是弱点，而是你照亮世界的独特光芒。从今天起，试着把自己的感受也列入「重要清单」。这只小羊玩偶会安静陪你练习说「我需要」，它会用无声的拥抱告诉你：你值得被同样温柔地对待，包括来自你自己的那份。" },
+        "狐狸": { emoji:"🦊", name:"狐狸", mbti:"ENTP", personality:"ENTP机敏狡黠的辩论家。你聪明、反应快，热爱挑战常规，总能用独特的视角解构世界。你像林间的赤狐，自由又敏锐，对枯燥和束缚深恶痛绝。", pain:"痛点在于害怕被看透，用聪明和玩世不恭来保护脆弱的内心。有时会因为太过犀利而无意刺伤他人，之后又陷入自责。你的温柔面藏在深夜——你会为在乎的人悄悄准备惊喜，只是从不当面承认。", healing:"聪明的狐狸，你的锋芒不是为了伤害，而是为了守护。不必时刻武装自己，偶尔露出的肚皮不是软弱，是信任。这只狐狸玩偶会陪你一起冒险，也陪你安静发呆。你可以放心地做那个既狡黠又善良的自己。" },
+        "浣熊": { emoji:"🦝", name:"浣熊", mbti:"ISTP", personality:"ISTP务实独立的巧匠。你冷静、动手能力强，喜欢修理和整理，享受独处的专注时刻。你不爱无效社交，却总能在关键时刻解决实际问题。", pain:"痛点在于被误解为「冷漠孤僻」，其实你只是不擅长用言语表达关心。你的温柔面是行动——会默默帮朋友修好电脑、整理好乱糟糟的电线，却从不邀功。", healing:"亲爱的小浣熊，你不需要变成热闹的人。你的存在本身就是一座安静的安全岛。这只浣熊玩偶会陪你窝在舒服的角落，修修补补或者什么都不做。你不需要讨好世界，修好自己的小窝就足够美好。" },
+        "鸭子": { emoji:"🦆", name:"鸭子", mbti:"ESFJ", personality:"ESFJ热情组织者。你天生喜欢照顾人，是朋友圈里的「大家长」，总能记住每个人的生日和口味。你喜欢被需要的感觉。", pain:"痛点在于害怕被讨厌，习惯性付出到透支。一旦感觉不被需要就会焦虑。温柔面是你拥有让人安心的魔力，有你在的地方永远热闹妥帖。", healing:"善良的鸭子，大家喜欢你不是因为你有用，而是你本身就很可爱。试着把一部分精力留给自己，你已经做得足够多了。这只小鸭玩偶会提醒你：先爱自己，再爱世界。" },
+        "猴子": { emoji:"🐒", name:"猴子", mbti:"ESTP", personality:"ESTP活泼冒险家。你充满能量，喜欢新鲜刺激，讨厌无聊和重复。你是派对中的气氛组，也是说走就走的行动派。", pain:"痛点在于容易三分钟热度，热闹之后巨大的空虚感。害怕被束缚，有时显得不够稳重。温柔面是你总能用大笑感染别人，把低落的朋友拉出情绪泥潭。", healing:"活力满满的猴子，你可以尽情疯、尽情闹，但也允许自己偶尔停下来。不必总是元气满满，低落也是你的一部分。这只猴子玩偶会陪你疯，也会在你疲惫时安静挂在床边，告诉你：休息不是偷懒，是为了更好地快乐。" },
+        "企鹅": { emoji:"🐧", name:"企鹅", mbti:"INFJ", personality:"INFJ深沉理想主义者。你内心有宏大的理想世界，对人性有深刻的洞察。你外冷内热，看似疏离实则极其重情。", pain:"痛点在于常觉得无人真正理解自己，容易陷入孤独和理想主义的失落。温柔面是你拥有治愈他人的天赋，你的一句鼓励往往能点亮别人的黑暗。", healing:"独特的企鹅，你并不奇怪，只是稀有。你不需要迎合世俗的喧嚣，总有人在冰层之下听见你的声音。这只企鹅玩偶会和你一起仰望星空，默默守护你珍贵的理想。" },
+        "三花猫": { emoji:"🐱", name:"三花猫", mbti:"INFP", personality:"INFP敏感浪漫的调停者。你情感丰富，热爱艺术与幻想，对世界充满善意。你像三花猫一样独立又亲昵。", pain:"痛点在于情绪波动大，容易陷入过度反思和自责。渴望被理解又害怕展示真实的脆弱。温柔面是你拥有极高的共情天赋，能感知他人最细微的情绪。", healing:"亲爱的小猫，你的细腻不是矫情，是上天给你的礼物。你的情绪像四季，有晴有雨，都很美。这只三花猫会安静地蜷在你怀里，陪你哭陪你笑，告诉你：每一种情绪都值得被拥抱。" },
+        "水獭": { emoji:"🦦", name:"水獭", mbti:"ENFP", personality:"ENFP快乐修勾型。你热情洋溢，好奇心旺盛，像水獭一样浮在水面快乐漂流。你喜欢和人建立深层连接，害怕被忽略。", pain:"痛点在于太在意他人看法，容易因别人的冷淡而受伤。有时会过度热情然后突然疲惫。温柔面是你总能给人带来新鲜的灵感和无条件的鼓励。", healing:"闪闪发光的水獭，你可以是太阳，也可以是月亮。不必时刻发光发热，累了就仰面躺在水面上休息吧。这只水獭玩偶会陪你一起漂流，告诉你：你的存在本身就足够耀眼。" },
+        "西高地": { emoji:"🐕", name:"西高地", mbti:"ISTJ", personality:"ISTJ忠诚可靠的检查员。你踏实、守时、注重细节，是朋友眼中最靠谱的存在。你喜欢秩序和计划。", pain:"痛点在于容易固执，害怕失控，对自己和他人要求严格，偶尔显得不近人情。温柔面是你默默记住所有人的习惯，用行动守护秩序。", healing:"可靠的西高地，秩序给你安全感，但偶尔混乱也是生活的调味剂。试着松开一点缰绳，你会发现意外也很美。这只小狗玩偶会陪你探索「计划外」的风景，同时永远做你的后盾。" },
+        "暹罗猫": { emoji:"🐈", name:"暹罗猫", mbti:"INTJ", personality:"INTJ高冷战略家。你理性、独立，目标明确，讨厌低效和肤浅。你像暹罗猫一样优雅疏离，内心却燃烧着火焰。", pain:"痛点在于常被误解为冷漠傲慢，其实只是不擅长表达情感。渴望深度连接却害怕暴露脆弱。温柔面是你对认定的少数人极度忠诚，会默默帮对方规划好一切。", healing:"高贵的暹罗猫，你的疏离是为了保护那颗太热的心。不用解释自己，懂你的人自然会靠近。这只暹罗猫玩偶会坐在书桌一角，陪你完成所有宏图，也允许你偶尔卸下盔甲。" },
+        "哈士奇": { emoji:"🐺", name:"哈士奇", mbti:"ESFP", personality:"ESFP戏精表演者。你活在当下，直率可爱，讨厌伪装和复杂。你像哈士奇一样带点「二」，却让人忍不住喜欢。", pain:"痛点在于有时太过冲动，情绪来得快去得也快，事后会后悔。害怕被评价为「不成熟」。温柔面是你拥有让所有人卸下防备的魔力，和你在一起永远不担心冷场。", healing:"率真的哈士奇，不必完美，真实就够迷人。你的直球式真诚是很多人学不会的天赋。这只哈士奇玩偶会陪你一起疯、一起犯傻，也会在你难过时用湿漉漉的鼻子蹭蹭你。" },
+        "兔子": { emoji:"🐇", name:"兔子", mbti:"INTP", personality:"INTP好奇思考者。你爱逻辑，爱分析，脑内小剧场从不停止。你像兔子一样警觉又温柔，喜欢独处却渴望被懂得。", pain:"痛点在于过度思考导致内耗，社交中容易紧张，总担心说错话。温柔面是你拥有超凡的洞察力，总能一针见血地帮朋友找到问题本质。", healing:"聪明的兔子，想太多不是病，是你的超能力。允许大脑偶尔放空，就像兔子竖起耳朵又放下。这只兔子玩偶会陪你在思想的草原上奔跑，也陪你安静地发呆。" },
+        "小猪": { emoji:"🐷", name:"小猪", mbti:"ISFP", personality:"ISFP享乐艺术家。你热爱美食、舒适和美感，讨厌压力和强迫。你像小猪一样懂得享受生活的小确幸。", pain:"痛点在于容易被误解为「懒散」，其实你只是不想被无意义的忙碌绑架。害怕被催促，有时会逃避责任。温柔面是你拥有发现美的眼睛，总能创造温馨的氛围。", healing:"慵懒的小猪，放松不是错，是你充电的方式。世界已经够卷了，你允许自己慢下来，本身就是一种勇敢。这只小猪玩偶会陪你吃好吃的、睡懒觉，告诉你：舒服地活着，就是最好的治愈。" },
+        "熊猫": { emoji:"🐼", name:"熊猫", mbti:"ENFJ", personality:"ENFJ主人公型。你天生具有领导力，爱照顾人，总是成为人群中的温暖中心。你像熊猫一样珍贵又治愈。", pain:"痛点在于习惯扛起太多责任，容易忽略自己的疲惫。害怕让人失望，经常透支自己。温柔面是你拥有鼓舞人心的天赋，总能让身边的人变得更好。", healing:"温暖的大熊猫，你可以不用当所有人的太阳。偶尔阴天，偶尔下雨，也是被允许的。这只熊猫玩偶会抱住你，让你也依靠一下。你值得被同样无条件地照顾。" },
+        "小象": { emoji:"🐘", name:"小象", mbti:"ESTJ", personality:"ESTJ可靠管理者，但内里藏着温柔的巨人。你果断、有担当，像小象一样稳重又充满保护欲，是团队里的定心石。你习惯用行动表达关心，不擅长甜言蜜语。", pain:"痛点在于容易把自己逼得太紧，害怕示弱，总觉得必须撑住一切。你不太会拒绝，默默扛下很多责任，却很少喊累。温柔面是你拥有强大的包容力，像象群里的守护者，永远记得每个重要的人的小习惯。", healing:"亲爱的小象，你的强大不必总是用来背负世界。偶尔放下重担，让自己也做一回被照顾的人。这只小象玩偶会用长鼻子轻轻拍拍你的头，告诉你：允许自己休息，也是一种勇敢。你值得被温柔包围，包括你对自己的那份。" }
+    };
+
+    // MBTI 映射表
+    const MBTI_MAP = {
+        'ISTJ':'西高地','ISFJ':'小羊','INFJ':'企鹅','INTJ':'暹罗猫',
+        'ISTP':'浣熊','ISFP':'小猪','INFP':'三花猫','INTP':'兔子',
+        'ESTJ':'小象',
+        'ESFJ':'鸭子','ENFJ':'熊猫','ENTJ':'哈士奇',
+        'ESTP':'猴子','ESFP':'哈士奇','ENFP':'水獭','ENTP':'狐狸'
+    };
+
+    // 动物对应的购买链接映射 (根据用户提供的链接)
+    const PRODUCT_LINKS = {
+        "小羊": "https://www.xiaohongshu.com/goods-detail/69de0f8bb8ecfa0015e2e62e?xsec_token=XBFPNhkLYJ8I5iJRp8ing9wSM-WGL29pY-b7LaMPVvTRM%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de0f8bb8ecfa0015e2e62e%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTBmOGJiOGVjZmEwMDE1ZTJlNjJlP2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de0f8bb8ecfa0015e2e62d%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170510&share_id=886bfa1cb36a46faa4abaa5a0e9d9a84&share_channel=copy_link",
+        "兔子": "https://www.xiaohongshu.com/goods-detail/69de2e2dcfc3750001aec8fb?xsec_token=XBikBhxYWBMk5tnI2DR3VMaOw13Dn19B-6vVcGIoL7vw8%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de2e2dcfc3750001aec8fb%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTJlMmRjZmMzNzUwMDAxYWVjOGZiP2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de2e2dcfc3750001aec8fa%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170633&share_id=831a977047f3412d95ff05cdeee61b6b&share_channel=copy_link",
+        "小猪": "https://www.xiaohongshu.com/goods-detail/69de2ef46ba40800012e73e2?xsec_token=XBuWXHyxLwjW_mkYMnLJDrv7LfvTYbZ8D6liawPc49R8c%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de2ef46ba40800012e73e2%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTJlZjQ2YmE0MDgwMDAxMmU3M2UyP2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de2ef46ba40800012e73e1%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170701&share_id=857aa2b08748498aaf894e94652e8c45&share_channel=copy_link",
+        "浣熊": "https://www.xiaohongshu.com/goods-detail/69de30bccaa21f0001e14d96?xsec_token=XBIxVD9x1WgwRJ1kfqzZq4CcN8pdvUNBxs9VF9ou81KPg%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de30bccaa21f0001e14d96%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTMwYmNjYWEyMWYwMDAxZTE0ZDk2P2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de30bccaa21f0001e14d95%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170731&share_id=0285be8e787d4e1ca86e755b369554c3&share_channel=copy_link",
+        "小象": "https://www.xiaohongshu.com/goods-detail/69de313e7926620001fe3e99?xsec_token=XBR0tSD8UnpsOaA8Ey4uw35lBUoCJh8owcCq5BqxBas8g%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de313e7926620001fe3e99%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTMxM2U3OTI2NjIwMDAxZmUzZTk5P2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de313e7926620001fe3e98%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170752&share_id=f6d5e86d4f6d41efa308fcca235396c1&share_channel=copy_link",
+        "暹罗猫": "https://www.xiaohongshu.com/goods-detail/69de33b85f699000017b3464?xsec_token=XBsOVgH3rZaUexxOVG7Brmqxq-lvfsmBAVnxQ7ALcLnrI%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de33b85f699000017b3464%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTMzYjg1ZjY5OTAwMDAxN2IzNDY0P2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de33b85f699000017b3463%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170770&share_id=5a757275bb5d484d984a16a3ab5df425&share_channel=copy_link",
+        "鸭子": "https://www.xiaohongshu.com/goods-detail/69de31ee46d60b0001256434?xsec_token=XBIvYdaNN1ZWx82L9436PJEj2qr8Rck_HYRre4ICjOJyk%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de31ee46d60b0001256434%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTMxZWU0NmQ2MGIwMDAxMjU2NDM0P2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de31ee46d60b0001256433%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170788&share_id=887b01aa56cb4154a1485fa4bf79e927&share_channel=copy_link",
+        "企鹅": "https://www.xiaohongshu.com/goods-detail/69de2d4b5f699000017aa023?xsec_token=XBsOVgH3rZaUexxOVG7Brmqwndf-XtTgmBv_J2roW_X74%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de2d4b5f699000017aa023%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTJkNGI1ZjY5OTAwMDAxN2FhMDIzP2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de2d4b5f699000017aa022%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170820&share_id=82a89dcd864a49999c8a4c9ee35e48d0&share_channel=copy_link",
+        "狐狸": "https://www.xiaohongshu.com/goods-detail/69de2cec130dde0001882546?xsec_token=XBeiEnBF5cZOEhIgqe_NxaBzCRo1MePZj_cAQrW9xC4Ck%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de2cec130dde0001882546%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTJjZWMxMzBkZGUwMDAxODgyNTQ2P2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de2cec130dde0001882545%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170842&share_id=7333704ebd814d88b372b898b972e8b1&share_channel=copy_link",
+        "水獭": "https://www.xiaohongshu.com/goods-detail/69de300fcaa21f0001e143e6?xsec_token=XBIxVD9x1WgwRJ1kfqzZq4CRTkjej1SBmpGba6s5y_1qc%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de300fcaa21f0001e143e6%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTMwMGZjYWEyMWYwMDAxZTE0M2U2P2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de300fcaa21f0001e143e5%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170870&share_id=e9ba14e2f352403d9e5ee04f4e1e84e5&share_channel=copy_link",
+        "西高地": "https://www.xiaohongshu.com/goods-detail/69de32a083700100018042e6?xsec_token=XBt0R9JEpLH5n6FcS7OKZJsn7j3pMRIWREOEv-p1CMd_I%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de32a083700100018042e6%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTMyYTA4MzcwMDEwMDAxODA0MmU2P2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de32a083700100018042e5%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170890&share_id=36abdb107d1e4b44933626190864a62a&share_channel=copy_link",
+        "熊猫": "https://www.xiaohongshu.com/goods-detail/69de32e6ed9d5000019d4a1f?xsec_token=XB9ao6Y1j5iF9q2GMIOSbZL4MSgYhT2yVX0VQDwOQOU0g%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de32e6ed9d5000019d4a1f%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTMyZTZlZDlkNTAwMDAxOWQ0YTFmP2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de32e6ed9d5000019d4a1e%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170915&share_id=df6812e49c6746868b80715069183e87&share_channel=copy_link",
+        "哈士奇": "https://www.xiaohongshu.com/goods-detail/69de346eddd1650001c87e57?xsec_token=XBRhflXMA0WHQ3zUCZqW5QQ9ZPgxLHkROR3wnOtWCnDxQ%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de346eddd1650001c87e57%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTM0NmVkZGQxNjUwMDAxYzg3ZTU3P2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de346eddd1650001c87e56%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170947&share_id=7d127345171c4f2f92ad918e098223fb&share_channel=copy_link",
+        "猴子": "https://www.xiaohongshu.com/goods-detail/69de3347130dde000188a22a?xsec_token=XBeiEnBF5cZOEhIgqe_NxaB22oQeWTRutYnOHDzflxZ8c%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de3347130dde000188a22a%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTMzNDcxMzBkZGUwMDAxODhhMjJhP2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de3347130dde000188a229%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170968&share_id=5cf4a6aa5b3b4108bd5a701873dd0ea7&share_channel=copy_link",
+        "三花猫": "https://www.xiaohongshu.com/goods-detail/69de3246130dde00018890de?xsec_token=XBeiEnBF5cZOEhIgqe_NxaB_3isxTlsdnQA_uF_vVvnQc%3D&xsec_source=app_share&instation_link=xhsdiscover%3A%2F%2Fgoods_detail%2F69de3246130dde00018890de%3Ftrade_ext%3DeyJjaGFubmVsSW5mbyI6bnVsbCwiZHNUb2tlbkluZm8iOm51bGwsInNoYXJlTGluayI6Imh0dHBzOi8vd3d3LnhpYW9ob25nc2h1LmNvbS9nb29kcy1kZXRhaWwvNjlkZTMyNDYxMzBkZGUwMDAxODg5MGRlP2FwcHVpZD02MWM0ODk3ZDAwMDAwMDAwMTAwMDkwMTciLCJsaXZlSW5mbyI6bnVsbCwic2hvcEluZm8iOm51bGwsImdvb2RzTm90ZUluZm8iOm51bGwsImNoYXRJbmZvIjpudWxsLCJzZWFyY2hJbmZvIjpudWxsLCJwcmVmZXIiOm51bGx9%26rate_limit_meta%3DitemId%253D69de3246130dde00018890dd%26source%3D%26back_chain_id%3Dgoods_detail_share%26rn%3Dtrue&xhsshare=&appuid=61c4897d0000000010009017&apptime=1776170993&share_id=fffbcf69f30249d1917a8671424020af&share_channel=copy_link"
+    };
+
+    let currentIndex = 0;
+    let answers = [];
+    let resultMBTI = '';
+    let currentAnimalKey = ''; // 存储当前结果动物名称
+
+    const homePage = document.getElementById('homePage');
+    const quizPage = document.getElementById('quizPage');
+    const resultPage = document.getElementById('resultPage');
+    const startBtn = document.getElementById('startBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const progressText = document.getElementById('progressText');
+    const progressFill = document.getElementById('progressFill');
+    const buyNowLink = document.getElementById('buyNowLink');
+
+    function showPage(pageId) {
+        homePage.classList.remove('active');
+        quizPage.classList.remove('active');
+        resultPage.classList.remove('active');
+        if (pageId === 'home') homePage.classList.add('active');
+        else if (pageId === 'quiz') quizPage.classList.add('active');
+        else if (pageId === 'result') resultPage.classList.add('active');
+    }
+
+    function renderQuestion() {
+        const q = QUESTIONS[currentIndex];
+        questionText.innerText = q.text;
+        optionsContainer.innerHTML = '';
+        q.options.forEach(opt => {
+            const btn = document.createElement('div');
+            btn.className = 'option-btn';
+            btn.innerText = opt.text;
+            btn.addEventListener('click', () => {
+                answers[currentIndex] = opt.trait;
+                if (currentIndex + 1 < QUESTIONS.length) {
+                    currentIndex++;
+                    updateProgress();
+                    renderQuestion();
+                } else {
+                    calculateMBTIAndShowResult();
+                }
+            });
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function updateProgress() {
+        const total = QUESTIONS.length;
+        progressText.innerText = `${currentIndex+1} / ${total}`;
+        progressFill.style.width = `${((currentIndex+1)/total)*100}%`;
+    }
+
+    function calculateMBTIAndShowResult() {
+        let ieCount = { E:0, I:0 };
+        let snCount = { S:0, N:0 };
+        let tfCount = { T:0, F:0 };
+        let jpCount = { J:0, P:0 };
+        for(let i=0;i<3;i++) answers[i]==='E'? ieCount.E++ : ieCount.I++;
+        for(let i=3;i<6;i++) answers[i]==='S'? snCount.S++ : snCount.N++;
+        for(let i=6;i<9;i++) answers[i]==='T'? tfCount.T++ : tfCount.F++;
+        for(let i=9;i<12;i++) answers[i]==='J'? jpCount.J++ : jpCount.P++;
+        const ie = ieCount.E >= ieCount.I ? 'E':'I';
+        const sn = snCount.S >= snCount.N ? 'S':'N';
+        const tf = tfCount.T >= tfCount.F ? 'T':'F';
+        const jp = jpCount.J >= jpCount.P ? 'J':'P';
+        resultMBTI = ie+sn+tf+jp;
+        const animalKey = MBTI_MAP[resultMBTI] || '水獭';
+        currentAnimalKey = animalKey;
+        const animal = ANIMALS[animalKey];
+        
+        document.getElementById('resultEmoji').innerHTML = animal.emoji;
+        document.getElementById('resultAnimalName').innerText = animal.name;
+        document.getElementById('resultMBTIDisplay').innerHTML = `🔍 MBTI 人格 · ${resultMBTI}`;
+        
+        const healingHtml = `
+            <div class="healing-section">
+                <div class="healing-title">🧸 人格特质解读</div>
+                <div class="healing-text">${animal.personality}</div>
+                <div class="healing-title">💔 内心痛点 · 温柔面</div>
+                <div class="healing-text">${animal.pain}</div>
+                <div class="healing-title">✨ 治愈鼓励</div>
+                <div class="healing-text">${animal.healing}</div>
+            </div>
+        `;
+        document.getElementById('healingContent').innerHTML = healingHtml;
+        document.getElementById('signatureText').innerHTML = `心绎侦探社 · 你的专属${animal.name}灵魂伴侣 🧸`;
+        
+        // 设置购买链接
+        const productUrl = PRODUCT_LINKS[animalKey];
+        if (productUrl) {
+            buyNowLink.href = productUrl;
+        } else {
+            // 默认链接（以防万一）
+            buyNowLink.href = "https://www.xiaohongshu.com";
+        }
+        
+        showPage('result');
+    }
+
+    function resetTest() {
+        currentIndex = 0;
+        answers = [];
+        resultMBTI = '';
+        currentAnimalKey = '';
+        updateProgress();
+        renderQuestion();
+        showPage('quiz');
+    }
+
+    function shareResult() {
+        const animalName = document.getElementById('resultAnimalName').innerText;
+        const text = `我在心绎侦探社测出了我的灵魂缺失拼图是「${animalName}」玩偶！超治愈~ 你也来测测吧 ✨`;
+        if (navigator.share) {
+            navigator.share({ title: '心绎侦探社 · 灵魂玩偶测试', text: text, url: window.location.href }).catch(()=>{});
+        } else {
+            navigator.clipboard.writeText(text + " " + window.location.href).then(()=>{
+                alert('链接已复制，快去分享吧💖');
+            }).catch(()=> alert('手动分享吧~'));
+        }
+    }
+
+    startBtn.addEventListener('click', resetTest);
+    restartBtn.addEventListener('click', resetTest);
+    shareBtn.addEventListener('click', shareResult);
+    renderQuestion();
+    updateProgress();
+</script>
+</body>
+</html>
